@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada do Cliente | Dado Car</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #000000; 
+            color: #ffffff;
+        }
+        .g30-orange { color: #FF6B00; }
+        .bg-g30-orange { background-color: #FF6B00; }
+        .border-g30-orange { border-color: #FF6B00; }
+        .card-dark { background-color: #0a0a0a; border: 1px solid #1a1a1a; }
+        .progress-bar { height: 8px; border-radius: 4px; background: #1a1a1a; }
+        .progress-fill { height: 100%; border-radius: 4px; background: #FF6B00; transition: width 1s ease-in-out; }
+        .pulse-orange { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- CABEÇALHO -->
+        <header class="mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-zinc-800 pb-8">
+            <div class="flex items-center gap-4">
+                <div class="bg-g30-orange text-black w-20 h-20 flex items-center justify-center rounded-2xl font-black text-3xl shadow-[0_0_30px_rgba(255,107,0,0.4)]">
+                    G30
+                </div>
+                <div>
+                    <h1 class="text-3xl font-black tracking-tighter uppercase italic">
+                        Luiz Eduardo | <span class="g30-orange">Dado Car</span>
+                    </h1>
+                    <p class="text-zinc-500 text-sm font-medium mt-1 uppercase tracking-widest">Trajetória de Aceleração G30IA</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="text-center bg-zinc-900 p-3 rounded-xl border border-zinc-800">
+                    <p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Estoque</p>
+                    <p class="text-xl font-black italic">35 <span class="text-xs text-zinc-600 italic">VEÍCULOS</span></p>
+                </div>
+                <div class="text-center bg-zinc-900 p-3 rounded-xl border border-zinc-800">
+                    <p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">TKM</p>
+                    <p class="text-xl font-black italic">R$ 160K</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD GRID -->
+        <div class="space-y-8">
+            
+            <!-- VITÓRIAS (Destaque Principal) -->
+            <section class="card-dark p-8 rounded-2xl border-l-4 border-l-green-600 shadow-[0_0_50px_rgba(34,197,94,0.05)]">
+                <h2 class="text-xs font-black uppercase tracking-widest text-green-500 mb-6 flex items-center gap-2">
+                    <i class="fas fa-trophy"></i> Vitórias Conquistadas & Evolução Recente
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-green-500/10 p-3 rounded-lg text-green-500">
+                            <i class="fas fa-video fa-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-sm mb-1 uppercase tracking-tight">Cultura de Vídeo</h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed italic">Institucionalização das videochamadas resultou em 4 vendas fechadas 100% online em Fev/26.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-green-500/10 p-3 rounded-lg text-green-500">
+                            <i class="fas fa-chart-pie fa-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-sm mb-1 uppercase tracking-tight">Otimização de ROI</h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed italic">Redução de custo em tráfego para R$ 5.900 mantendo constância de vendas e baixando o CAC.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-green-500/10 p-3 rounded-lg text-green-500">
+                            <i class="fas fa-check-double fa-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-sm mb-1 uppercase tracking-tight">Prova Social de Processo</h3>
+                            <p class="text-sm text-zinc-300 font-medium leading-relaxed italic">Validação do formato "Vendido por videochamada" para gerar autoridade no estoque premium.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- LINHA DO TEMPO -->
+                <div class="lg:col-span-2">
+                    <section class="card-dark p-8 rounded-2xl h-full shadow-lg">
+                        <h2 class="text-xs font-black uppercase tracking-widest g30-orange mb-8 text-center">Marco Histórico G30</h2>
+                        <div class="relative border-l-2 border-zinc-800 ml-4 space-y-10 pb-4">
+                            <!-- Dezembro -->
+                            <div class="relative pl-8">
+                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-zinc-700 border-4 border-black"></div>
+                                <span class="text-[10px] font-black text-zinc-500 uppercase">16 Dez 2025</span>
+                                <h3 class="text-sm font-bold text-white uppercase italic">Início da Jornada (Kick-off)</h3>
+                                <p class="text-xs text-zinc-500 mt-1">Definição de meta de 20 vendas e diagnóstico inicial de Marketing (Nota 3.7).</p>
+                            </div>
+                            <!-- Janeiro -->
+                            <div class="relative pl-8">
+                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-zinc-700 border-4 border-black"></div>
+                                <span class="text-[10px] font-black text-zinc-500 uppercase">19 Jan 2026</span>
+                                <h3 class="text-sm font-bold text-white uppercase italic">Plano Mensal</h3>
+                                <p class="text-xs text-zinc-500 mt-1">Implementação do calendário de conteúdo e primeiro contato com o Gideão.</p>
+                            </div>
+                            <!-- Fevereiro -->
+                            <div class="relative pl-8">
+                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-zinc-700 border-4 border-black"></div>
+                                <span class="text-[10px] font-black text-zinc-500 uppercase">16 Fev 2026</span>
+                                <h3 class="text-sm font-bold text-white uppercase italic">Performance em Edição</h3>
+                                <p class="text-xs text-zinc-500 mt-1">Treinamento prático para retenção de leads através de vídeos dinâmicos.</p>
+                            </div>
+                            <!-- Março -->
+                            <div class="relative pl-8">
+                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-g30-orange border-4 border-black pulse-orange"></div>
+                                <span class="text-[10px] font-black g30-orange uppercase italic">04 Mar 2026</span>
+                                <h3 class="text-sm font-bold text-white uppercase italic">Reunião Mensal: Escala e ROI</h3>
+                                <div class="mt-2 space-y-2">
+                                    <p class="text-xs text-zinc-400">
+                                        <i class="fas fa-chart-line g30-orange mr-1"></i> Auditoria de Tráfego: Foco em qualidade sobre quantidade.
+                                    </p>
+                                    <p class="text-xs text-zinc-400">
+                                        <i class="fas fa-video g30-orange mr-1"></i> Padronização: Videochamada institucionalizada no processo comercial.
+                                    </p>
+                                    <p class="text-xs text-zinc-400 italic font-medium text-orange-200/50">
+                                        Planejamento para o Mega Feirão (Meta: 6 a 9 carros).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ROADMAP / FOCO DE TRABALHO -->
+                <div class="lg:col-span-1">
+                    <section class="bg-zinc-900 border border-zinc-800 text-white p-8 rounded-2xl shadow-[0_0_40px_rgba(255,107,0,0.1)] h-full relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-g30-orange opacity-5 rounded-full -mr-16 -mt-16"></div>
+                        <h2 class="text-xl font-black uppercase italic mb-8 g30-orange tracking-tight">Plano de Ataque</h2>
+                        <div class="space-y-5 font-bold text-sm">
+                            <div class="flex items-start gap-4 bg-black/40 p-4 rounded-xl border border-zinc-800 hover:border-orange-500/50 transition-colors">
+                                <i class="fas fa-calendar-check g30-orange mt-1"></i>
+                                <div class="flex flex-col">
+                                    <span>PPL de 90 dias</span>
+                                    <span class="text-[10px] text-zinc-500 uppercase">Prioridades estratégicas</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 bg-black/40 p-4 rounded-xl border border-zinc-800 hover:border-orange-500/50 transition-colors">
+                                <i class="fas fa-graduation-cap g30-orange mt-1"></i>
+                                <div class="flex flex-col">
+                                    <span>Método MAPA</span>
+                                    <span class="text-[10px] text-zinc-500 uppercase">Qualificação SDR Premium</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 bg-black/40 p-4 rounded-xl border border-zinc-800 hover:border-orange-500/50 transition-colors">
+                                <i class="fas fa-undo g30-orange mt-1"></i>
+                                <div class="flex flex-col">
+                                    <span>Resgate de Clientes</span>
+                                    <span class="text-[10px] text-zinc-500 uppercase">Fábrica de Pré-vendas</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 bg-black/40 p-4 rounded-xl border border-zinc-800 hover:border-orange-500/50 transition-colors">
+                                <i class="fas fa-robot g30-orange mt-1"></i>
+                                <div class="flex flex-col">
+                                    <span>Gideão Avançado</span>
+                                    <span class="text-[10px] text-zinc-500 uppercase">Script de objeções de preço</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-10 pt-6 border-t border-zinc-800">
+                            <p class="text-[9px] uppercase font-black tracking-[0.2em] text-center text-zinc-500 italic">
+                                Rumo às 20 vendas/mês
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-16 text-center border-t border-zinc-900 pt-8">
+            <p class="text-zinc-600 text-[10px] font-bold uppercase tracking-[0.4em]">
+                G30IA &copy; 2026 | Inteligência Automotiva Aplicada
+            </p>
+        </footer>
+    </div>
+
+</body>
+</html>
