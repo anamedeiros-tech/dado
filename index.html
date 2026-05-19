@@ -1,198 +1,383 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jornada do Cliente | Dado Car</title>
+    <title>Lions Car Club - Ecossistema de Performance G30</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&family=Montserrat:wght@800&display=swap');
+        
+        :root {
+            --gold-primary: #C5A059;
+            --gold-light: #F2D091;
+            --dark-bg: #0c0c0e;
+        }
+
         body { 
             font-family: 'Inter', sans-serif; 
-            background-color: #000000; 
-            color: #ffffff;
+            background-color: #0c0c0e;
+            background-image: linear-gradient(rgba(12, 12, 14, 0.94), rgba(12, 12, 14, 0.94)), url('https://raw.githubusercontent.com/anamedeiros-tech/logolions/gideão/Captura%20de%20tela%202026-04-30%20133104.png');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: #e4e4e7;
         }
-        .g30-orange { color: #FF6B00; }
-        .bg-g30-orange { background-color: #FF6B00; }
-        .border-g30-orange { border-color: #FF6B00; }
-        .card-dark { background-color: #0a0a0a; border: 1px solid #1a1a1a; }
-        .progress-bar { height: 8px; border-radius: 4px; background: #1a1a1a; }
-        .progress-fill { height: 100%; border-radius: 4px; background: #FF6B00; transition: width 1s ease-in-out; }
-        .pulse-orange { animation: pulse 2s infinite; }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(255, 107, 0, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+
+        .font-brand { font-family: 'Orbitron', sans-serif; }
+        .font-data { font-family: 'Montserrat', sans-serif; }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #F2D091 100%);
         }
+
+        .card-meeting {
+            @apply bg-zinc-900/80 backdrop-blur-md border border-zinc-800 rounded-2xl p-6 transition-all hover:border-[#C5A059]/50;
+        }
+
+        .pillar-active {
+            @apply px-3 py-2 rounded-xl text-[10px] font-brand font-bold border border-[#C5A059] text-[#F2D091] bg-[#C5A059]/10 shadow-[0_0_15px_rgba(197,160,89,0.1)];
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0c0c0e; }
+        ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 10px; }
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="min-h-screen pb-20">
 
-    <div class="max-w-6xl mx-auto">
-        <!-- CABEÇALHO -->
-        <header class="mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-zinc-800 pb-8">
-            <div class="flex items-center gap-4">
-                <div class="bg-g30-orange text-black w-20 h-20 flex items-center justify-center rounded-2xl font-black text-3xl shadow-[0_0_30px_rgba(255,107,0,0.4)]">
-                    G30
-                </div>
+    <!-- Cabeçalho -->
+    <header class="bg-zinc-950 text-white py-8 shadow-2xl border-b-4 border-[#C5A059] relative overflow-hidden">
+        <div class="absolute right-0 top-0 opacity-10 translate-x-1/4 -translate-y-1/4">
+             <img src="https://raw.githubusercontent.com/anamedeiros-tech/logolions/gideão/Captura%20de%20tela%202026-04-30%20133104.png" alt="Lion Logo Background" class="w-96">
+        </div>
+        
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center relative z-10">
+            <div class="flex items-center space-x-6">
+                <img src="https://raw.githubusercontent.com/anamedeiros-tech/logolions/gideão/Captura%20de%20tela%202026-04-30%20133104.png" alt="Lions Car Club Logo" class="h-20 w-20 object-contain border-2 border-[#C5A059] rounded-lg p-1 bg-zinc-900">
                 <div>
-                    <h1 class="text-3xl font-black tracking-tighter uppercase italic">
-                        Luiz Eduardo | <span class="g30-orange">Dado Car</span>
-                    </h1>
-                    <p class="text-zinc-500 text-sm font-medium mt-1 uppercase tracking-widest">Trajetória de Aceleração G30IA</p>
+                    <h1 class="text-3xl font-brand font-bold tracking-widest text-[#F2D091]">LIONS CAR CLUB</h1>
+                    <p class="text-zinc-100 text-[10px] font-brand tracking-[0.2em] mt-1 uppercase flex items-center">
+                        <i data-lucide="map-pin" class="w-3 h-3 mr-2 text-[#C5A059]"></i>
+                        <span class="border-b border-[#C5A059]/50 pb-0.5 text-white uppercase tracking-wider">GOIÂNIA VEÍCULOS</span>
+                    </p>
+                    <p class="text-zinc-400 text-sm uppercase tracking-widest font-semibold mt-3">Cultura de Performance • Consultoria G30</p>
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div class="text-center bg-zinc-900 p-3 rounded-xl border border-zinc-800">
-                    <p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Estoque</p>
-                    <p class="text-xl font-black italic">35 <span class="text-xs text-zinc-600 italic">VEÍCULOS</span></p>
-                </div>
-                <div class="text-center bg-zinc-900 p-3 rounded-xl border border-zinc-800">
-                    <p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">TKM</p>
-                    <p class="text-xl font-black italic">R$ 160K</p>
-                </div>
-            </div>
-        </header>
-
-        <!-- DASHBOARD GRID -->
-        <div class="space-y-8">
-            
-            <!-- VITÓRIAS (Destaque Principal) -->
-            <section class="card-dark p-8 rounded-2xl border-l-4 border-l-green-600 shadow-[0_0_50px_rgba(34,197,94,0.05)]">
-                <h2 class="text-xs font-black uppercase tracking-widest text-green-500 mb-6 flex items-center gap-2">
-                    <i class="fas fa-trophy"></i> Vitórias Conquistadas & Evolução Recente
-                </h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="flex items-start gap-4">
-                        <div class="bg-green-500/10 p-3 rounded-lg text-green-500">
-                            <i class="fas fa-video fa-lg"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-white text-sm mb-1 uppercase tracking-tight">Cultura de Vídeo</h3>
-                            <p class="text-sm text-zinc-400 leading-relaxed italic">Institucionalização das videochamadas resultou em 4 vendas fechadas 100% online em Fev/26.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="bg-green-500/10 p-3 rounded-lg text-green-500">
-                            <i class="fas fa-chart-pie fa-lg"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-white text-sm mb-1 uppercase tracking-tight">Otimização de ROI</h3>
-                            <p class="text-sm text-zinc-400 leading-relaxed italic">Redução de custo em tráfego para R$ 5.900 mantendo constância de vendas e baixando o CAC.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="bg-green-500/10 p-3 rounded-lg text-green-500">
-                            <i class="fas fa-check-double fa-lg"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-white text-sm mb-1 uppercase tracking-tight">Prova Social de Processo</h3>
-                            <p class="text-sm text-zinc-300 font-medium leading-relaxed italic">Validação do formato "Vendido por videochamada" para gerar autoridade no estoque premium.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- LINHA DO TEMPO -->
-                <div class="lg:col-span-2">
-                    <section class="card-dark p-8 rounded-2xl h-full shadow-lg">
-                        <h2 class="text-xs font-black uppercase tracking-widest g30-orange mb-8 text-center">Marco Histórico G30</h2>
-                        <div class="relative border-l-2 border-zinc-800 ml-4 space-y-10 pb-4">
-                            <!-- Dezembro -->
-                            <div class="relative pl-8">
-                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-zinc-700 border-4 border-black"></div>
-                                <span class="text-[10px] font-black text-zinc-500 uppercase">16 Dez 2025</span>
-                                <h3 class="text-sm font-bold text-white uppercase italic">Início da Jornada (Kick-off)</h3>
-                                <p class="text-xs text-zinc-500 mt-1">Definição de meta de 20 vendas e diagnóstico inicial de Marketing (Nota 3.7).</p>
-                            </div>
-                            <!-- Janeiro -->
-                            <div class="relative pl-8">
-                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-zinc-700 border-4 border-black"></div>
-                                <span class="text-[10px] font-black text-zinc-500 uppercase">19 Jan 2026</span>
-                                <h3 class="text-sm font-bold text-white uppercase italic">Plano Mensal</h3>
-                                <p class="text-xs text-zinc-500 mt-1">Implementação do calendário de conteúdo e primeiro contato com o Gideão.</p>
-                            </div>
-                            <!-- Fevereiro -->
-                            <div class="relative pl-8">
-                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-zinc-700 border-4 border-black"></div>
-                                <span class="text-[10px] font-black text-zinc-500 uppercase">16 Fev 2026</span>
-                                <h3 class="text-sm font-bold text-white uppercase italic">Performance em Edição</h3>
-                                <p class="text-xs text-zinc-500 mt-1">Treinamento prático para retenção de leads através de vídeos dinâmicos.</p>
-                            </div>
-                            <!-- Março -->
-                            <div class="relative pl-8">
-                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-g30-orange border-4 border-black pulse-orange"></div>
-                                <span class="text-[10px] font-black g30-orange uppercase italic">04 Mar 2026</span>
-                                <h3 class="text-sm font-bold text-white uppercase italic">Reunião Mensal: Escala e ROI</h3>
-                                <div class="mt-2 space-y-2">
-                                    <p class="text-xs text-zinc-400">
-                                        <i class="fas fa-chart-line g30-orange mr-1"></i> Auditoria de Tráfego: Foco em qualidade sobre quantidade.
-                                    </p>
-                                    <p class="text-xs text-zinc-400">
-                                        <i class="fas fa-video g30-orange mr-1"></i> Padronização: Videochamada institucionalizada no processo comercial.
-                                    </p>
-                                    <p class="text-xs text-zinc-400 italic font-medium text-orange-200/50">
-                                        Planejamento para o Mega Feirão (Meta: 6 a 9 carros).
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
-                <!-- ROADMAP / FOCO DE TRABALHO -->
-                <div class="lg:col-span-1">
-                    <section class="bg-zinc-900 border border-zinc-800 text-white p-8 rounded-2xl shadow-[0_0_40px_rgba(255,107,0,0.1)] h-full relative overflow-hidden">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-g30-orange opacity-5 rounded-full -mr-16 -mt-16"></div>
-                        <h2 class="text-xl font-black uppercase italic mb-8 g30-orange tracking-tight">Plano de Ataque</h2>
-                        <div class="space-y-5 font-bold text-sm">
-                            <div class="flex items-start gap-4 bg-black/40 p-4 rounded-xl border border-zinc-800 hover:border-orange-500/50 transition-colors">
-                                <i class="fas fa-calendar-check g30-orange mt-1"></i>
-                                <div class="flex flex-col">
-                                    <span>PPL de 90 dias</span>
-                                    <span class="text-[10px] text-zinc-500 uppercase">Prioridades estratégicas</span>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-4 bg-black/40 p-4 rounded-xl border border-zinc-800 hover:border-orange-500/50 transition-colors">
-                                <i class="fas fa-graduation-cap g30-orange mt-1"></i>
-                                <div class="flex flex-col">
-                                    <span>Método MAPA</span>
-                                    <span class="text-[10px] text-zinc-500 uppercase">Qualificação SDR Premium</span>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-4 bg-black/40 p-4 rounded-xl border border-zinc-800 hover:border-orange-500/50 transition-colors">
-                                <i class="fas fa-undo g30-orange mt-1"></i>
-                                <div class="flex flex-col">
-                                    <span>Resgate de Clientes</span>
-                                    <span class="text-[10px] text-zinc-500 uppercase">Fábrica de Pré-vendas</span>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-4 bg-black/40 p-4 rounded-xl border border-zinc-800 hover:border-orange-500/50 transition-colors">
-                                <i class="fas fa-robot g30-orange mt-1"></i>
-                                <div class="flex flex-col">
-                                    <span>Gideão Avançado</span>
-                                    <span class="text-[10px] text-zinc-500 uppercase">Script de objeções de preço</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-10 pt-6 border-t border-zinc-800">
-                            <p class="text-[9px] uppercase font-black tracking-[0.2em] text-center text-zinc-500 italic">
-                                Rumo às 20 vendas/mês
-                            </p>
-                        </div>
-                    </section>
-                </div>
+            <div class="mt-6 md:mt-0 text-right bg-zinc-900/50 p-4 rounded-lg border border-zinc-800">
+                <p class="text-xs text-zinc-500 uppercase font-bold tracking-tighter">Gestão e Liderança</p>
+                <p class="text-md font-brand text-white uppercase tracking-wider">TAINARA DIAS & ELISANGELA</p>
             </div>
         </div>
+    </header>
 
-        <footer class="mt-16 text-center border-t border-zinc-900 pt-8">
-            <p class="text-zinc-600 text-[10px] font-bold uppercase tracking-[0.4em]">
-                G30IA &copy; 2026 | Inteligência Automotiva Aplicada
-            </p>
-        </footer>
+    <!-- Sistema de Abas Navegáveis -->
+    <div class="container mx-auto px-4 mt-6">
+        <div class="flex border-b border-zinc-800 space-x-4">
+            <button id="btn-tab-comercial" onclick="switchTab('comercial')" class="py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-[#C5A059] text-[#F2D091] transition-all focus:outline-none">
+                Painel Comercial & Metas
+            </button>
+            <button id="btn-tab-estrategico" onclick="switchTab('estrategico')" class="py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-transparent text-zinc-400 hover:text-white transition-all focus:outline-none flex items-center">
+                <i data-lucide="send" class="w-4 h-4 mr-2 text-[#C5A059]"></i>
+                Resumo Estratégico
+            </button>
+        </div>
     </div>
 
+    <main class="container mx-auto px-4 mt-8">
+
+        <!-- ABA 1: PAINEL COMERCIAL & METAS -->
+        <div id="tab-comercial" class="space-y-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 01. Gestão do Negócio -->
+                <div class="card-meeting lg:col-span-2">
+                    <div class="flex items-center mb-6 space-x-2">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-[#C5A059]"></i>
+                        <h2 class="font-brand text-sm font-bold uppercase tracking-wider">01. Gestão: Performance Comercial (Abril)</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="text-center p-6 bg-black/40 rounded-xl border border-zinc-800 flex flex-col justify-center">
+                            <p class="text-[10px] text-zinc-500 uppercase font-bold mb-2 tracking-widest">Vendas Reais</p>
+                            <span class="text-5xl font-data font-extrabold text-emerald-500">54</span>
+                            <p class="text-[8px] text-zinc-500 mt-2 uppercase font-bold">Total Vendas Abril</p>
+                        </div>
+                        <div class="text-center p-6 bg-black/40 rounded-xl border border-zinc-800 flex flex-col justify-center">
+                            <p class="text-[10px] text-zinc-500 uppercase font-bold mb-2 tracking-widest">Status da Equipe</p>
+                            <span class="text-2xl font-data font-extrabold text-red-600 uppercase tracking-tighter">RESISTENTE</span>
+                            <p class="text-[8px] text-zinc-600 mt-2 uppercase font-bold tracking-tighter">Barreira Cultural ao Método</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagnóstico de Disrupções -->
+                <div class="card-meeting border-[#C5A059]/30 bg-[#C5A059]/5">
+                    <div class="flex items-center mb-4 space-x-2">
+                        <i data-lucide="microscope" class="w-5 h-5 text-[#F2D091]"></i>
+                        <h2 class="font-brand text-xs font-bold uppercase tracking-wider text-[#F2D091]">Diagnóstico Técnico</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-2.5 bg-black/40 rounded-lg border border-zinc-800">
+                            <p class="text-[9px] text-[#C5A059] font-bold uppercase mb-1">Cultura Showroom (Mura)</p>
+                            <p class="text-[10px] text-zinc-300 leading-snug italic">Vendedores resistem a fazer prospecção ativa por medo de perder fluxo físico. Liderança precisa ser o espelho da metodologia.</p>
+                        </div>
+                        <div class="p-2.5 bg-black/40 rounded-lg border border-zinc-800">
+                            <p class="text-[9px] text-[#C5A059] font-bold uppercase mb-1">Estrutura do Time de SDR (Muda)</p>
+                            <p class="text-[10px] text-zinc-300 leading-snug italic">Saída da SDR anterior interrompeu o fluxo de leads. Alexandre assumiu, mas há urgência de contratação para fechar a escala.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02. Alavancas de Conversão G30 -->
+            <div class="card-meeting border-[#C5A059]/40 bg-zinc-950/80">
+                <div class="flex items-center mb-6 space-x-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-[#C5A059]"></i>
+                    <h2 class="font-brand text-sm font-bold uppercase tracking-wider text-[#C5A059]">02. Alavancas de Conversão G30</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Varal de Dinheiro e Quinta Turbo -->
+                    <div class="space-y-4">
+                        <h3 class="text-xs font-brand font-bold text-white uppercase flex items-center">
+                            <span class="w-2 h-2 bg-emerald-500 rounded-full mr-2"></span> Gamificação Instantânea: Varal de Dinheiro
+                        </h3>
+                        <p class="text-[11px] text-zinc-400 leading-relaxed mb-2">
+                            Implementar premiação visual imediata vinculada à <strong>Quinta Turbo</strong> (valores editáveis abaixo):
+                        </p>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="p-2 bg-zinc-900 border border-zinc-800 rounded">
+                                <p class="text-[8px] text-zinc-500 uppercase tracking-tighter">Agendamento</p>
+                                <input type="text" value="R$ 20,00" class="bg-transparent text-center font-brand font-bold text-emerald-500 w-full focus:outline-none border-b border-dashed border-zinc-700 focus:border-[#C5A059] mt-1 text-xs">
+                            </div>
+                            <div class="p-2 bg-zinc-900 border border-zinc-800 rounded">
+                                <p class="text-[8px] text-zinc-500 uppercase tracking-tighter">Visita Física</p>
+                                <input type="text" value="R$ 50,00" class="bg-transparent text-center font-brand font-bold text-emerald-500 w-full focus:outline-none border-b border-dashed border-zinc-700 focus:border-[#C5A059] mt-1 text-xs">
+                            </div>
+                            <div class="p-2 bg-zinc-900 border border-zinc-800 rounded">
+                                <p class="text-[8px] text-zinc-500 uppercase tracking-tighter">Venda Fechada</p>
+                                <input type="text" value="R$ 150,00" class="bg-transparent text-center font-brand font-bold text-emerald-500 w-full focus:outline-none border-b border-dashed border-zinc-700 focus:border-[#C5A059] mt-1 text-xs">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Alinhamento do Método MAPA -->
+                    <div class="space-y-4">
+                        <h3 class="text-xs font-brand font-bold text-white uppercase flex items-center">
+                            <span class="w-2 h-2 bg-[#C5A059] rounded-full mr-2"></span> Implementação do Método MAPA
+                        </h3>
+                        <ul class="space-y-2 text-[11px] text-zinc-300">
+                            <li class="flex items-start bg-zinc-900 p-2.5 rounded border border-zinc-800">
+                                <i data-lucide="phone-call" class="w-4 h-4 mr-2 text-[#C5A059] mt-0.5"></i>
+                                <div>
+                                    <strong class="text-white">Proatividade Feirão:</strong> Ativar a base histórica de leads com condições exclusivas e antecipadas para o feirão antes de a concorrência bater à porta.
+                                </div>
+                            </li>
+                            <li class="flex items-start bg-zinc-900 p-2.5 rounded border border-zinc-800">
+                                <i data-lucide="check-circle" class="w-4 h-4 mr-2 text-[#C5A059] mt-0.5"></i>
+                                <div>
+                                    <strong class="text-white">Combate à Resistência:</strong> O método elimina a perda de leads no showroom. Foco em agendamento rápido (ciclo de 3 a 4 dias).
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03. Missões & 04. Alavanca -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card-meeting">
+                    <div class="flex items-center mb-6 space-x-2">
+                        <i data-lucide="target" class="w-5 h-5 text-[#C5A059]"></i>
+                        <h2 class="font-brand text-sm font-bold uppercase tracking-wider">03. Missões de Ataque (Imediato)</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-zinc-800/20 rounded-xl border-l-2 border-[#C5A059]">
+                            <span class="w-8 font-brand text-[#C5A059] text-xs font-bold">M1</span>
+                            <p class="text-xs font-semibold uppercase tracking-tight text-zinc-300">Estruturação de SDR: Definir perfil do cargo com o departamento de Recursos Humanos e conduzir entrevistas para contratar novos pré-vendas</p>
+                        </div>
+                        <div class="flex items-center p-3 bg-zinc-800/20 rounded-xl border-l-2 border-[#C5A059]">
+                            <span class="w-8 font-brand text-[#C5A059] text-xs font-bold">M2</span>
+                            <p class="text-xs font-semibold uppercase tracking-tight text-zinc-300">Antecipação Feirão: Realizar prospecção ativa de leads aplicando as condições diferenciadas da campanha</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-meeting border-emerald-900/30">
+                    <div class="flex items-center mb-4 space-x-2 text-emerald-500">
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                        <h2 class="font-brand text-sm font-bold uppercase tracking-wider">04. Alavanca de Liderança Goiânia</h2>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-500/20 space-y-3">
+                        <h4 class="font-bold text-sm text-emerald-400">Gerência como Espelho do Método</h4>
+                        <p class="text-[11px] text-zinc-400 italic leading-relaxed">
+                            "Para quebrar a objeção da equipe, os gerentes devem assumir papel ativo no showroom, executando o método publicamente para inspirar e guiar os vendedores."
+                        </p>
+                        <div class="p-3 bg-black/40 rounded border border-emerald-500/30">
+                            <p class="text-[10px] text-zinc-300 leading-snug">
+                                <i data-lucide="award" class="w-3.5 h-3.5 inline mr-1 text-[#C5A059]"></i>
+                                <strong>Lei de Pareto na Operação:</strong> Identificar que 20% da equipe produz 80% do resultado. Direcionar o foco estratégico para potencializar e replicar as boas práticas dos melhores performadores.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05. Metas & 06. Cronograma -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card-meeting border-[#C5A059]/40 bg-zinc-950">
+                    <div class="flex items-center mb-6 space-x-2">
+                        <i data-lucide="flag" class="w-5 h-5 text-[#C5A059]"></i>
+                        <h2 class="font-brand text-sm font-bold uppercase tracking-wider text-[#C5A059]">05. Meta Comercial (Maio 2026)</h2>
+                    </div>
+                    <div class="text-center p-6 bg-black/40 rounded-xl border border-zinc-800 flex flex-col justify-center min-h-[140px]">
+                        <p class="text-[10px] text-zinc-500 uppercase font-bold mb-1 tracking-widest">Vendas Abril</p>
+                        <span class="text-5xl font-data font-extrabold text-white">54</span>
+                        <p class="text-[8px] text-zinc-600 mt-2 uppercase font-bold">Unidades Entregues</p>
+                    </div>
+                </div>
+
+                <div class="card-meeting border-[#C5A059]/20 bg-zinc-950/60">
+                    <div class="flex items-center mb-4 space-x-2">
+                        <i data-lucide="calendar-range" class="w-5 h-5 text-[#F2D091]"></i>
+                        <h2 class="font-brand text-sm font-bold uppercase tracking-wider text-[#F2D091]">06. Cronograma de Treinamentos G30</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center text-[11px] py-2 border-b border-zinc-800/50">
+                            <span class="text-zinc-300 font-bold uppercase italic tracking-tight">Treinamento Especial: Vendedor Turbo</span>
+                            <span class="text-[#C5A059] font-brand uppercase">21/05 (Confirmado)</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[11px] py-2 border-b border-zinc-800/50">
+                            <span class="text-zinc-300 font-bold uppercase italic tracking-tight">Treinamento Especial: Pit Stop</span>
+                            <span class="text-[#C5A059] font-brand uppercase">26/05</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[11px] py-2 border-b border-zinc-800/50">
+                            <span class="text-zinc-300 font-bold uppercase italic tracking-tight">Alinhamento de Novos SDRs (Giovana)</span>
+                            <span class="text-[#C5A059] font-brand uppercase">Pós contratação</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[11px] py-2">
+                            <span class="text-zinc-300 font-bold uppercase italic tracking-tight">Método MAPA com equipe comercial</span>
+                            <span class="text-emerald-500 font-brand uppercase">21/05 às 14:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ABA 2: RESUMO ESTRATÉGICO -->
+        <div id="tab-estrategico" class="space-y-8 hidden">
+            
+            <!-- WhatsApp Copy Card -->
+            <div class="card-meeting border-[#C5A059]/40 bg-zinc-950/80">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="message-square-share" class="w-5 h-5 text-[#C5A059]"></i>
+                        <div>
+                            <h2 class="font-brand text-sm font-bold uppercase tracking-wider text-[#C5A059]">Cópia para WhatsApp da Gestão</h2>
+                        </div>
+                    </div>
+                    <button onclick="copyWhatsAppText()" class="px-4 py-2 rounded-xl bg-[#C5A059] text-black font-brand text-[10px] font-bold uppercase tracking-wider hover:bg-[#F2D091] transition-all flex items-center shadow-lg">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 mr-2"></i> Copiar Mensagem
+                    </button>
+                </div>
+
+                <div class="p-6 bg-black/60 border border-zinc-800 rounded-xl relative overflow-hidden">
+                    <div id="whatsapp-template-text" class="text-zinc-300 text-xs md:text-sm leading-relaxed whitespace-pre-wrap font-sans">
+<strong>Assunto: Alinhamento Estratégico Goiânia Veículos - A Liderança pelo Exemplo! 🚀</strong>
+
+Time de Gestão, fechamos abril com 54 vendas, o que mostra o tamanho da nossa força. Mas para alcançarmos a previsibilidade e batermos novas metas, precisamos alinhar o tom da nossa liderança. A equipe é o reflexo dos seus gerentes. Vamos implantar o novo padrão operacional:
+
+1️⃣ <strong>Líderes em Campo:</strong> O método G30 não é opcional e não pode ser encarado pela equipe como "repetitivo". Os gerentes devem ser os primeiros a usar os novos dashboards de objeções.
+
+2️⃣ <strong>Fim do Conflito de Showroom:</strong> Os vendedores têm medo de ligar e perder a "vez" na porta da loja. Resolvemos isso: nossa "Quinta Turbo" de ligações será realizada pós-expediente. Ninguém perde fluxo e todos focam em resgatar a base de leads parados.
+
+3️⃣ <strong>Varal de Dinheiro na Mesa:</strong> Dinheiro vivo motiva na hora. Vamos ativar premiações instantâneas nas ações de ligações: R$ 20 por agendamento realizado, R$ 50 pela visita que pisar na loja e até R$ 200 pela venda. O reconhecimento será visual e imediato.
+
+4️⃣ <strong>Alexandre é o nosso SDR Oficial:</strong> O processo de pré-vendas foi resetado. O Alexandre fará o primeiro filtro quente. Lembrando que o nosso ciclo de fechamento médio é de 3 a 4 dias. Não desistam do lead no primeiro "não".
+
+5️⃣ <strong>Ação Proativa (Antecipação do Feirão):</strong> A equipe precisa usar a base de leads atual de forma proativa para se antecipar ao próximo feirão, oferecendo condições exclusivas e agendando visitas antes mesmo do evento começar.
+
+6️⃣ <strong>Reuniões Dinâmicas:</strong> Os gerentes vão liderar dinâmicas, gincanas e roleplays de atendimento nas próximas semanas.</div>
+                </div>
+            </div>
+
+            <!-- Gincanas de Engajamento -->
+            <div class="card-meeting">
+                <div class="flex items-center mb-6 space-x-2">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-[#C5A059]"></i>
+                    <h2 class="font-brand text-sm font-bold uppercase tracking-wider">Gincanas de Engajamento Rápido</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-5 bg-black/40 border border-zinc-800 rounded-xl space-y-4">
+                        <h4 class="font-brand text-xs font-bold uppercase text-white">Vídeo Criativo de Pátio</h4>
+                        <p class="text-[11px] text-zinc-400 italic">"Reel mais criativo de hoje ganha:"</p>
+                        <input type="text" placeholder="Definir prêmio..." class="bg-transparent border-b border-dashed border-zinc-700 text-xs font-bold text-emerald-500 w-full focus:outline-none">
+                    </div>
+
+                    <div class="p-5 bg-black/40 border border-zinc-800 rounded-xl space-y-4">
+                        <h4 class="font-brand text-xs font-bold uppercase text-white">Operação Limpa Pátio</h4>
+                        <p class="text-[11px] text-zinc-400 italic">"Venda dos carros há mais tempo no pátio ganha:"</p>
+                        <input type="text" placeholder="Definir prêmio..." class="bg-transparent border-b border-dashed border-zinc-700 text-xs font-bold text-emerald-500 w-full focus:outline-none">
+                    </div>
+
+                    <div class="p-5 bg-black/40 border border-zinc-800 rounded-xl space-y-4">
+                        <h4 class="font-brand text-xs font-bold uppercase text-white">Agendamento SUV Express</h4>
+                        <p class="text-[11px] text-zinc-400 italic">"Agendamento de test drive SUV ganha:"</p>
+                        <input type="text" placeholder="Definir prêmio..." class="bg-transparent border-b border-dashed border-zinc-700 text-xs font-bold text-emerald-500 w-full focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-[#C5A059] text-black font-semibold text-xs px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 opacity-0 pointer-events-none transform translate-y-2 flex items-center">
+        <i data-lucide="check-circle" class="w-4 h-4 mr-2"></i>
+        <span>Texto copiado com sucesso!</span>
+    </div>
+
+    <footer class="mt-16 text-center opacity-30">
+        <p class="text-[8px] font-brand tracking-[0.6em] uppercase">Goiânia Veículos • Ecossistema de Performance G30 • 2026</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function switchTab(tabId) {
+            const tabComercial = document.getElementById('tab-comercial');
+            const tabEstrategico = document.getElementById('tab-estrategico');
+            const btnComercial = document.getElementById('btn-tab-comercial');
+            const btnEstrategico = document.getElementById('btn-tab-estrategico');
+
+            if (tabId === 'comercial') {
+                tabComercial.classList.remove('hidden');
+                tabEstrategico.classList.add('hidden');
+                btnComercial.className = "py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-[#C5A059] text-[#F2D091] transition-all focus:outline-none";
+                btnEstrategico.className = "py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-transparent text-zinc-400 hover:text-white transition-all focus:outline-none flex items-center";
+            } else {
+                tabComercial.classList.add('hidden');
+                tabEstrategico.classList.remove('hidden');
+                btnComercial.className = "py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-transparent text-zinc-400 hover:text-white transition-all focus:outline-none";
+                btnEstrategico.className = "py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-[#C5A059] text-[#F2D091] transition-all focus:outline-none flex items-center";
+            }
+        }
+
+        function copyWhatsAppText() {
+            const textToCopy = document.getElementById('whatsapp-template-text').innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0', 'translate-y-2');
+                toast.classList.add('opacity-100', 'translate-y-0');
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 3000);
+            });
+        }
+    </script>
 </body>
 </html>
